@@ -1,0 +1,1 @@
+/home/nadapez/.config/fish
