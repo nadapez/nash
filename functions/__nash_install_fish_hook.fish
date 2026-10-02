@@ -34,7 +34,15 @@ function __nash_install_fish_hook
     # MAIN
     
 
-    bind \e 'tmux if-shell -F "#{window_zoomed_flag}"  "select-pane -t :.+; resize-pane -Z" "select-pane -t :.+"'
+    bind \e \
+        __nash_focus_yazi __nash_maximize 
+
+
+    bind ctrl-alt-k "ya emit arrow prev" 
+    bind ctrl-alt-j "ya emit arrow next"
+    bind ctrl-alt-h "__nash_send_keys_to_yazi h" 
+    bind ctrl-alt-l "__nash_send_keys_to_yazi l"
+    bind ctrl-alt-e "__nash_send_keys_to_yazi e" __nash_focus_yazi
 
 
 end
