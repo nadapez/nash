@@ -1,4 +1,9 @@
 function nash
+    if not set -q TMUX[1]
+        set tmux_session 'nash-session'
+        tmux new-session -A -s $tmux_session $argv fish -c nash
+        return
+    end
     if set -q YAZI_ID[1]
         echo nash is running already!
         return
@@ -16,7 +21,9 @@ function nash
 
     # Run yazi
     yazi --client-id $YAZI_ID $argv
+    tmux set-w -u @yazi-pane
 
+    tmux set-w -u @yazi-id
     # Close fish
     set fish_pane_pid (tmux display-message -p '#{@fish_pid}')
 
