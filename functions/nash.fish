@@ -4,7 +4,8 @@ function nash
         tmux new-session -A -s $tmux_session $argv fish -c nash
         return
     end
-    if set -q YAZI_ID[1]
+
+    if __nash_is_running
         echo nash is running already!
         return
     end
