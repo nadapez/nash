@@ -22,9 +22,9 @@ function nash
 
     # Run yazi
     yazi --client-id $YAZI_ID $argv
-    tmux set-w -u @yazi-pane
+    tmux set-w -u @yazi_pane
 
-    tmux set-w -u @yazi-id
+    tmux set-w -u @yazi_id
     # Close fish
     set fish_pane_pid (tmux display-message -p '#{@fish_pid}')
 
