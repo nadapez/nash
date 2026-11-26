@@ -1,6 +1,16 @@
 function nash
+    argparse d/debug f/fish -- $argv
+    if set -q _flag_debug
+        export DEBUG=1
+        export YAZI_LOG=debug
+    end
+
+    if set -q _flag_fish
+        export __NASH_FOCUS=fish
+    end
+
     if not set -q TMUX[1]
-        set tmux_session 'nash-session'
+        set tmux_session 'Nash'
         tmux new-session -A -s $tmux_session $argv fish -c nash
         return
     end
@@ -21,7 +31,8 @@ function nash
     __nash_create_fish_pane; or return 1
 
     # Run yazi
-    yazi --client-id $YAZI_ID $argv
+    rm ~/.local/state/yazi/yazi.log &>/dev/null
+    y --client-id $YAZI_ID $argv
     tmux set-w -u @yazi_pane
 
     tmux set-w -u @yazi_id
