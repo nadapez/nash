@@ -1,0 +1,24 @@
+[project]
+name = "nashpy"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "nadapez", email = "nadapez@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "click>=8.5.0",
+    "getchar>=2.0.0",
+    "ipython>=9.17.1",
+    "libtmux>=0.62.0",
+    "rich>=15.0.0",
+    "tmuxp>=1.76.0",
+]
+
+[project.scripts]
+nashpy = "nashpy.tmux:cli"
+
+[build-system]
+requires = ["uv_build>=0.12.4,<0.13.0"]
+build-backend = "uv_build"
